@@ -45,3 +45,8 @@ Use these programs only on systems and data you own or are permitted to test.
 The `.vscode/launch.json` configuration also provides **Run current Python file (in Terminal)** in the Run and Debug view. It runs the active file in the integrated terminal so interactive `input()` prompts work.
 
 **Note:** The VS Code Python extension displays interactive program output in the Terminal panel, not the Output panel. The Output panel is intended for extension and log messages. See the [VS Code Python run guide](https://code.visualstudio.com/docs/python/run).
+
+
+## Interactive Lab Manual
+
+Open [`index.html`](index.html) in the Codespace browser preview to view the seven-program interactive lab manual. Each experiment includes its code, flow, explanation, sample input, and a browser-based Run demonstration. The downloadable `.py` files are the actual Python scripts; run them individually in the Codespace terminal for real Python execution.
