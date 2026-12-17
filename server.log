@@ -1,0 +1,7 @@
+2026-12-01 09:00:01 INFO Server started
+2026-12-01 09:05:12 WARNING Disk usage at 85%
+2026-12-01 09:07:40 FAILED LOGIN user=admin ip=10.0.0.5
+2026-12-01 09:07:44 FAILED LOGIN user=admin ip=10.0.0.5
+2026-12-01 09:07:49 FAILED LOGIN user=root ip=10.0.0.5
+2026-12-01 09:10:02 ERROR Database timeout
+2026-12-01 09:12:30 INFO Backup complete
