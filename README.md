@@ -32,3 +32,16 @@ On some systems, use `python3` instead of `python`. Run the other files by repla
 - The system-information script prints details about the computer where it is executed.
 
 Use these programs only on systems and data you own or are permitted to test.
+
+## Run each experiment separately in GitHub Codespaces
+
+1. Open this repository and choose **Code → Codespaces → Create codespace on main**.
+2. In the Codespace editor, open one file from the Explorer, such as `lab1_password_strength.py`.
+3. If prompted, install the recommended Microsoft Python extension.
+4. Click the **Run Python File** play button in the editor's top-right corner. Alternatively, right-click the file and choose **Run Python File in Terminal**.
+5. The program runs by itself in the integrated **Terminal** panel. Type any requested input there and press Enter.
+6. To run another experiment, open its `.py` file and click Run again. Only the currently open Python file is run.
+
+The `.vscode/launch.json` configuration also provides **Run current Python file (in Terminal)** in the Run and Debug view. It runs the active file in the integrated terminal so interactive `input()` prompts work.
+
+**Note:** The VS Code Python extension displays interactive program output in the Terminal panel, not the Output panel. The Output panel is intended for extension and log messages. See the [VS Code Python run guide](https://code.visualstudio.com/docs/python/run).
