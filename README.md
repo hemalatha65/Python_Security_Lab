@@ -1,1 +1,34 @@
-# Python_Security_Lab
+# Python Security Lab: 7 Programs
+
+Seven beginner-friendly Python exercises for cybersecurity fundamentals.
+
+## Requirements
+- Python 3.8 or later
+- No third-party packages are required
+
+## Run a program
+Open a terminal in this folder and run, for example:
+
+```bash
+python lab1_password_strength.py
+```
+
+On some systems, use `python3` instead of `python`. Run the other files by replacing the filename with the experiment you want.
+
+## Experiments
+1. `lab1_password_strength.py` — rates a password using five basic checks.
+2. `lab2_log_analyzer.py` — counts ERROR, WARNING and FAILED LOGIN entries in `server.log`.
+3. `lab3_malicious_input.py` — demonstrates simple SQL-injection keyword detection.
+4. `lab4_phishing_scanner.py` — flags common phishing phrases in pasted email text.
+5. `lab5_file_permissions.py` — displays permissions for a path on the computer running the script.
+6. `lab6_safe_input.py` — demonstrates numeric PIN validation and a three-attempt limit (demo PIN: `4321`).
+7. `lab7_system_info.py` — displays basic operating-system and Python environment information.
+
+## Notes and limitations
+- `server.log` is sample data for Experiment 2. Keep it in the same folder when running that program.
+- The SQL-injection and phishing exercises use simple keyword rules for learning. They are not complete security filters and can produce false positives or miss attacks.
+- The PIN is hard-coded for demonstration only. Do not use this pattern for real authentication.
+- Run file-permission checks only on files you own or are authorised to inspect.
+- The system-information script prints details about the computer where it is executed.
+
+Use these programs only on systems and data you own or are permitted to test.
