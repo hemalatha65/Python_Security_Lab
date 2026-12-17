@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python Security Lab: 7 Programs</title>
+<meta name="claude:search" content="Interactive lab record for a Python cybersecurity course. Seven short Python programs (password strength, log analysis, malicious input detection, phishing scan, file permissions, safe input handling, system information) each with code, plain-language explanation, a flow diagram and a Run button. Similar to a digital lab manual.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef2f6;--sf:#fff;--tx:#14213d;--mu:#55627a;--ln:#d5dce6;--ac:#0f766e;--acs:#d9f2ee;--wn:#b45309;--bd:#b91c1c;--ok:#15803d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1320;--sf:#151d2e;--tx:#e6edf7;--mu:#9aa8c0;--ln:#27324a;--ac:#2dd4bf;--acs:#12342f;--wn:#fbbf24;--bd:#f87171;--ok:#4ade80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1320;--sf:#151d2e;--tx:#e6edf7;--mu:#9aa8c0;--ln:#27324a;--ac:#2dd4bf;--acs:#12342f;--wn:#fbbf24;--bd:#f87171;--ok:#4ade80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+header{padding:28px 20px 8px;max-width:1100px;margin:auto}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);margin:0 0 6px;line-height:1.2}
+header p{margin:4px 0;color:var(--mu);max-width:70ch}
+.wrap{display:grid;grid-template-columns:250px 1fr;gap:20px;max-width:1100px;margin:auto;padding:16px 20px 40px}
+nav{position:sticky;top:12px;align-self:start;display:flex;flex-direction:column;gap:6px}
+nav button{text-align:left;padding:10px 12px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:8px;font:inherit;cursor:pointer;font-size:.92rem}
+nav button[aria-current="true"]{background:var(--ac);color:#fff;border-color:var(--ac)}
+:root[data-theme="dark"] nav button[aria-current="true"]{color:#042f2a}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button[aria-current="true"]{color:#042f2a}}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+main{min-width:0}
+section.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 4px;font-size:1.35rem}
+h3{margin:0 0 10px;font-size:1.05rem}
+.aim{color:var(--mu);margin:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flow span{background:var(--acs);padding:5px 10px;border-radius:6px;font-size:.88rem}
+.flow i{color:var(--mu);font-style:normal}
+.codebox{position:relative}
+pre{margin:0;overflow-x:auto;background:#0b1220;color:#e2e8f0;padding:14px;border-radius:8px;font:13.5px/1.55 "JetBrains Mono",ui-monospace,monospace;max-width:100%}
+.k{color:#7dd3fc}.s{color:#86efac}.c{color:#94a3b8;font-style:italic}
+.tools{display:flex;gap:8px;margin:8px 0 0;flex-wrap:wrap}
+.btn{padding:8px 14px;border-radius:8px;border:1px solid var(--ac);background:transparent;color:var(--ac);font:inherit;cursor:pointer}
+.btn.pri{background:var(--ac);color:#fff}
+:root[data-theme="dark"] .btn.pri{color:#042f2a}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.pri{color:#042f2a}}
+ol.ex{margin:0;padding-left:20px}ol.ex li{margin-bottom:8px}ol.ex b{color:var(--ac)}
+label{display:block;font-weight:700;margin:10px 0 4px;font-size:.92rem}
+input,textarea,select{width:100%;padding:9px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx);font:14px "JetBrains Mono",ui-monospace,monospace}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:999px;padding:4px 10px;font:12.5px "JetBrains Mono",monospace;cursor:pointer}
+#term{background:#0b1220;color:#d1fae5;border-radius:8px;padding:12px 14px;margin-top:12px;min-height:70px;font:13.5px/1.6 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#term .ok{color:#4ade80}#term .warn{color:#fbbf24}#term .bad{color:#f87171}#term .dim{color:#94a3b8}
+.note{font-size:.88rem;color:var(--mu);margin-top:8px}
+footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:var(--mu);font-size:.88rem}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}nav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}nav button{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Python for cybersecurity: lab programs</h1>
+<p>Seven short programs that cover three skills: explain Python fundamentals, spot common cyber threats, and write simple security scripts. Pick a program, read the code and the plain-language steps, then press Run.</p>
+</header>
+<div class="wrap">
+<nav id="nav" aria-label="Lab programs"></nav>
+<main id="main"></main>
+</div>
+<footer>How Run works: a web page cannot start Python, so Run uses a JavaScript copy of each program with the same logic and the same output format. Download the .py file and run it with <code>python filename.py</code> for the real thing. Use these scripts only on systems and data you own or are allowed to test.</footer>
+<script>
+const PUNCT="!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
+const SAMPLE_LOG="2026-12-01 09:00:01 INFO Server started\n2026-12-01 09:05:12 WARNING Disk usage at 85%\n2026-12-01 09:07:40 FAILED LOGIN user=admin ip=10.0.0.5\n2026-12-01 09:07:44 FAILED LOGIN user=admin ip=10.0.0.5\n2026-12-01 09:07:49 FAILED LOGIN user=root ip=10.0.0.5\n2026-12-01 09:10:02 ERROR Database timeout\n2026-12-01 09:12:30 INFO Backup complete";
+const P=[
+{id:"p1",file:"lab1_password_strength.py",name:"1. Password strength",
+aim:"Rate a password on length, uppercase, lowercase, digits and special characters.",
+flow:["Read password","Length ≥ 8?","Has A-Z?","Has a-z?","Has 0-9?","Has symbol?","Score → label"],
+code:`import string
+
+def check_password(pwd):
+    score = 0
+    tips = []
+
+    if len(pwd) >= 8:
+        score += 1
+    else:
+        tips.append("Use at least 8 characters")
+    if any(c.isupper() for c in pwd):
+        score += 1
+    else:
+        tips.append("Add an uppercase letter")
+    if any(c.islower() for c in pwd):
+        score += 1
+    else:
+        tips.append("Add a lowercase letter")
+    if any(c.isdigit() for c in pwd):
+        score += 1
+    else:
+        tips.append("Add a digit")
+    if any(c in string.punctuation for c in pwd):
+        score += 1
+    else:
+        tips.append("Add a special character")
+
+    levels = {5: "Strong", 4: "Good", 3: "Medium"}
+    return score, levels.get(score, "Weak"), tips
+
+pwd = input("Enter password: ")
+score, level, tips = check_password(pwd)
+print("Score:", score, "/ 5 ->", level)
+for t in tips:
+    print(" -", t)`,
+ex:[["import string","Gives us <code>string.punctuation</code>, a ready-made list of special characters."],["score and tips","<code>score</code> counts passed checks. <code>tips</code> is a list that collects advice for failed checks."],["any(... for c in pwd)","Looks at each character and answers True as soon as one matches (for example <code>c.isupper()</code>). It replaces a long loop."],["levels.get(score, \"Weak\")","A dictionary lookup. Scores 5, 4 and 3 have names. Anything else falls back to Weak."],["return three values","A function can return a tuple. The caller unpacks it into score, level and tips."]],
+fields:[{id:"pwd",label:"Password to test (it never leaves your browser)",type:"text",value:"Hello123"}],presets:["abc","password","Hello123","T!ger#2026x"],
+run:v=>{const p=v.pwd,ck=[[p.length>=8,"Use at least 8 characters"],[/[A-Z]/.test(p),"Add an uppercase letter"],[/[a-z]/.test(p),"Add a lowercase letter"],[/\d/.test(p),"Add a digit"],[[...p].some(c=>PUNCT.includes(c)),"Add a special character"]];const s=ck.filter(x=>x[0]).length,lv=s==5?"Strong":s==4?"Good":s==3?"Medium":"Weak";const o=[{t:"Score: "+s+" / 5 -> "+lv,c:s>=4?"ok":s==3?"warn":"bad"}];ck.filter(x=>!x[0]).forEach(x=>o.push({t:" - "+x[1],c:"warn"}));return o}},
+
+{id:"p2",file:"lab2_log_analyzer.py",name:"2. Log keyword counter",
+aim:"Read a log file and count lines containing ERROR, WARNING or FAILED LOGIN.",
+flow:["Open server.log","Read line by line","Match keywords","Update counts","Print report","Raise alert"],
+code:`keywords = ["ERROR", "WARNING", "FAILED LOGIN"]
+counts = {k: 0 for k in keywords}
+
+try:
+    with open("server.log") as f:
+        for line in f:
+            for k in keywords:
+                if k in line.upper():
+                    counts[k] += 1
+except FileNotFoundError:
+    print("server.log not found")
+    raise SystemExit
+
+for k, n in counts.items():
+    print(f"{k:<14}: {n}")
+
+if counts["FAILED LOGIN"] >= 3:
+    print("ALERT: possible brute-force attack")`,
+ex:[["counts = {k: 0 ...}","A dictionary with one counter per keyword, all starting at 0."],["with open(...) as f","Opens the file and closes it automatically, even if an error happens."],["for line in f","Reads one line at a time, so even a huge log fits in memory."],["line.upper()","Makes the line uppercase so \"error\" and \"ERROR\" both match."],["except FileNotFoundError","If the file is missing, we print a friendly message instead of crashing."],["≥ 3 failed logins","A simple security rule. Many failed logins from one place often means someone is guessing passwords (brute force)."]],
+fields:[{id:"log",label:"Contents of server.log (edit it freely)",type:"textarea",value:SAMPLE_LOG}],presets:[],
+run:v=>{const K=["ERROR","WARNING","FAILED LOGIN"],c={};K.forEach(k=>c[k]=0);v.log.split("\n").forEach(l=>K.forEach(k=>{if(l.toUpperCase().includes(k))c[k]++}));const o=K.map(k=>({t:k.padEnd(14)+": "+c[k]}));if(c["FAILED LOGIN"]>=3)o.push({t:"ALERT: possible brute-force attack",c:"bad"});return o}},
+
+{id:"p3",file:"lab3_malicious_input.py",name:"3. Malicious input detector",
+aim:"Check user input for SQL injection patterns such as SELECT, DROP and --.",
+flow:["Read input","Make lowercase","Look for each pattern","Any found?","Block or allow"],
+code:`patterns = ["select", "drop", "insert", "delete",
+            "union", "--", ";", "' or", "1=1"]
+
+def scan(text):
+    low = text.lower()
+    found = []
+    for p in patterns:
+        if p in low:
+            found.append(p)
+    return found
+
+user = input("Enter username: ")
+found = scan(user)
+
+if found:
+    print("BLOCKED: suspicious pattern(s):", found)
+elif len(user) == 0:
+    print("Input cannot be empty")
+else:
+    print("Input looks safe")`,
+ex:[["patterns","Words and symbols attackers use in SQL injection: commands (<code>drop</code>), a comment marker (<code>--</code>) and always-true tricks (<code>1=1</code>)."],["text.lower()","Attackers mix cases like <code>SeLeCt</code>. Lowercasing first catches them."],["if / elif / else","Conditional statements decide the result: block, reject empty input, or allow."],["Limitation","A word list can block innocent text (a name like \"Selected;\") and miss clever tricks. Real systems also use parameterised queries."]],
+fields:[{id:"u",label:"User input",type:"text",value:"admin' OR 1=1 --"}],presets:["rahul","admin' OR 1=1 --","x'; DROP TABLE users;--","SELECT * FROM users"],
+run:v=>{const P=["select","drop","insert","delete","union","--",";","' or","1=1"],low=v.u.toLowerCase(),f=P.filter(p=>low.includes(p));if(f.length)return[{t:"BLOCKED: suspicious pattern(s): ['"+f.join("', '")+"']",c:"bad"}];if(!v.u.length)return[{t:"Input cannot be empty",c:"warn"}];return[{t:"Input looks safe",c:"ok"}]}},
+
+{id:"p4",file:"lab4_phishing_scanner.py",name:"4. Phishing keyword scanner",
+aim:"Scan email text for words that phishing messages often use.",
+flow:["Read email text","Lowercase it","Check each keyword","Count hits","Risk level"],
+code:`phish_words = ["urgent", "verify account", "click here",
+               "password", "suspended", "act now",
+               "confirm your identity", "winner"]
+
+email = input("Paste email text: ").lower()
+
+hits = [w for w in phish_words if w in email]
+
+print("Keywords found:", hits)
+print("Count:", len(hits))
+
+if len(hits) >= 3:
+    print("Risk: HIGH - likely phishing")
+elif len(hits) >= 1:
+    print("Risk: MEDIUM - be careful")
+else:
+    print("Risk: LOW")`,
+ex:[["phish_words","Phrases that create fear or hurry. Phishers want you to act before you think."],["list comprehension","<code>[w for w in phish_words if w in email]</code> builds the list of matched words in one line."],["len(hits)","The number of matches becomes a simple risk score."],["Real-world tip","Also check the sender address and hover over links before clicking."]],
+fields:[{id:"em",label:"Email text",type:"textarea",value:"URGENT: Your bank account is suspended. Click here to verify account now or lose access."}],presets:[],
+run:v=>{const W=["urgent","verify account","click here","password","suspended","act now","confirm your identity","winner"],e=v.em.toLowerCase(),h=W.filter(w=>e.includes(w));return[{t:"Keywords found: ['"+h.join("', '")+"']"},{t:"Count: "+h.length},h.length>=3?{t:"Risk: HIGH - likely phishing",c:"bad"}:h.length?{t:"Risk: MEDIUM - be careful",c:"warn"}:{t:"Risk: LOW",c:"ok"}]}},
+
+{id:"p5",file:"lab5_file_permissions.py",name:"5. File permission checker",
+aim:"Check whether a file exists and show its read, write and execute permissions.",
+flow:["Read path","Exists?","Get mode","Show rwx string","Test R / W / X","Warn if world-writable"],
+code:`import os
+import stat
+
+path = input("Enter file path: ")
+
+if not os.path.exists(path):
+    print("File does not exist")
+else:
+    mode = os.stat(path).st_mode
+    print("Permissions:", stat.filemode(mode))
+    print("Octal      :", oct(stat.S_IMODE(mode)))
+    print("Readable   :", os.access(path, os.R_OK))
+    print("Writable   :", os.access(path, os.W_OK))
+    print("Executable :", os.access(path, os.X_OK))
+
+    if mode & stat.S_IWOTH:
+        print("WARNING: anyone can modify this file")`,
+ex:[["os.path.exists","Always check first. Opening a missing file would crash the program."],["os.stat(path).st_mode","The file's permission bits, stored as a number."],["stat.filemode","Turns the number into text like <code>-rw-r--r--</code>: owner, group, others, each with r (read), w (write), x (execute)."],["os.access","Asks the operating system what the current user may do."],["mode & stat.S_IWOTH","A bitwise AND that tests the \"others can write\" bit. If set, any user can change the file, which is a security risk."]],
+fields:[{id:"file",label:"Pick a sample file (the page cannot see your real disk)",type:"select",options:["notes.txt","run.sh","secret.key","shared.cfg","missing.doc"],value:"notes.txt"}],presets:[],
+run:v=>{const F={"notes.txt":0o644,"run.sh":0o755,"secret.key":0o600,"shared.cfg":0o666,"missing.doc":null},m=F[v.file];if(m===null)return[{t:"File does not exist",c:"bad"}];const s="-"+[6,3,0].map(sh=>{const b=(m>>sh)&7;return(b&4?"r":"-")+(b&2?"w":"-")+(b&1?"x":"-")}).join("");const o=[{t:"Permissions: "+s},{t:"Octal      : 0o"+m.toString(8)},{t:"Readable   : "+!!(m&256)},{t:"Writable   : "+!!(m&128)},{t:"Executable : "+!!(m&64)}];if(m&2)o.push({t:"WARNING: anyone can modify this file",c:"bad"});return o}},
+
+{id:"p6",file:"lab6_safe_input.py",name:"6. Safe numeric input",
+aim:"Accept numeric PIN attempts safely and handle bad or malicious input with exceptions.",
+flow:["Ask for PIN","Valid number?","Wrong → count try","Right → grant","3 tries used → lock"],
+code:`SECRET_PIN = 4321
+MAX_TRIES = 3
+tries = 0
+
+while tries < MAX_TRIES:
+    try:
+        entry = input("Enter numeric PIN: ")
+        if len(entry) > 8:
+            raise ValueError("input too long")
+        pin = int(entry)
+    except ValueError:
+        tries += 1
+        print("Invalid input. Digits only.",
+              MAX_TRIES - tries, "tries left")
+        continue
+    except (EOFError, KeyboardInterrupt):
+        print("Input cancelled")
+        break
+
+    if pin == SECRET_PIN:
+        print("Access granted")
+        break
+    tries += 1
+    print("Wrong PIN.", MAX_TRIES - tries, "tries left")
+else:
+    print("Account locked")`,
+ex:[["try / except ValueError","<code>int(\"abc\")</code> raises ValueError. We catch it so the program never crashes on bad input."],["raise ValueError","We raise the error ourselves for very long input, a common trick to overflow or abuse a program."],["continue","Skips the rest of this round and asks again."],["EOFError, KeyboardInterrupt","Handles closed input or Ctrl+C politely."],["while ... else","The <code>else</code> block runs only if the loop ended without <code>break</code>, meaning all tries were used, so we lock the account."],["Why limit tries?","Limiting attempts stops attackers from guessing every PIN."]],
+fields:[{id:"att",label:"Each line is one attempt (the secret PIN is 4321)",type:"textarea",value:"abc\n1234\n4321"}],presets:[],
+run:v=>{const L=v.att.split("\n"),o=[];let t=0,i=0,d=false;while(t<3){if(i>=L.length){o.push({t:"Input cancelled",c:"warn"});d=true;break}const e=L[i++];o.push({t:"Enter numeric PIN: "+e,c:"dim"});if(e.length>8||!/^\s*[+-]?\d+\s*$/.test(e)){t++;o.push({t:"Invalid input. Digits only. "+(3-t)+" tries left",c:"warn"});continue}if(parseInt(e,10)===4321){o.push({t:"Access granted",c:"ok"});d=true;break}t++;o.push({t:"Wrong PIN. "+(3-t)+" tries left",c:"bad"})}if(!d)o.push({t:"Account locked",c:"bad"});return o}},
+
+{id:"p7",file:"lab7_system_info.py",name:"7. System information",
+aim:"Display OS, username and Python version to see what an attacker learns during reconnaissance.",
+flow:["Import modules","Ask OS","Ask user name","Ask Python version","Print report"],
+code:`import os
+import platform
+import getpass
+import sys
+
+print("OS         :", platform.system(), platform.release())
+print("Machine    :", platform.machine())
+print("Hostname   :", platform.node())
+print("User       :", getpass.getuser())
+print("Python     :", sys.version.split()[0])
+print("Current dir:", os.getcwd())`,
+ex:[["platform","Reports the operating system, version and hardware."],["getpass.getuser()","The name of the logged-in user."],["sys.version","The Python version, in a long string. <code>split()[0]</code> keeps just the number."],["Why it matters","Attackers collect these facts first (reconnaissance). An old OS or Python version tells them which known weaknesses to try."],["Defence","Keep software updated and do not expose system details in error pages or banners."]],
+fields:[],presets:[],
+run:()=>{const u=navigator.userAgent,os=/Windows/.test(u)?"Windows":/Android/.test(u)?"Linux (Android)":/iPhone|iPad/.test(u)?"iOS":/Mac/.test(u)?"Darwin (macOS)":/Linux/.test(u)?"Linux":"Unknown";return[{t:"OS         : "+os+"  (from your browser)"},{t:"Language   : "+navigator.language+"  (from your browser)"},{t:"CPU cores  : "+(navigator.hardwareConcurrency||"unknown")+"  (from your browser)"},{t:"Hostname   : lab-pc-07  (sample)",c:"dim"},{t:"User       : student  (sample)",c:"dim"},{t:"Python     : 3.12.4  (sample)",c:"dim"},{t:"Current dir: /home/student/lab  (sample)",c:"dim"},{t:"Browsers hide hostname and user. The real script shows all of them.",c:"warn"}]}}
+];
+const $=s=>document.querySelector(s),esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const KW="import|def|if|else|elif|for|while|in|try|except|with|as|return|break|continue|raise|not|and|or|any|from|print|input|len|open|int|True|False";
+const RX=new RegExp("(#.*)|(\"[^\"\\n]*\"|'[^'\\n]*')|\\b("+KW+")\\b","g");
+const hl=s=>esc(s).replace(RX,(m,c,st,k)=>c?'<span class="c">'+m+'</span>':st?'<span class="s">'+m+'</span>':'<span class="k">'+m+'</span>');
+const nav=$("#nav");
+P.forEach(p=>{const b=document.createElement("button");b.textContent=p.name;b.dataset.id=p.id;b.onclick=()=>{location.hash=p.id};nav.appendChild(b)});
+function show(){
+ const p=P.find(x=>x.id==location.hash.slice(1))||P[0];
+ nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.id==p.id));
+ const f=p.fields.map(x=>"<label for='f_"+x.id+"'>"+x.label+"</label>"+(x.type=="textarea"?"<textarea id='f_"+x.id+"' rows='6'>"+esc(x.value)+"</textarea>":x.type=="select"?"<select id='f_"+x.id+"'>"+x.options.map(o=>"<option"+(o==x.value?" selected":"")+">"+o+"</option>").join("")+"</select>":"<input id='f_"+x.id+"' type='text' value=\""+esc(x.value).replace(/"/g,"&quot;")+"\" autocomplete='off'>")).join("");
+ const ch=p.presets.length?"<div class='chips' aria-label='Example inputs'>"+p.presets.map((t,i)=>"<button data-i='"+i+"'>"+esc(t)+"</button>").join("")+"</div>":"";
+ $("#main").innerHTML="<section class='card'><h2>"+p.name+"</h2><p class='aim'>"+p.aim+"</p></section>"+
+ "<section class='card'><h3>How the program flows</h3><div class='flow'>"+p.flow.map(x=>"<span>"+x+"</span>").join("<i aria-hidden='true'>›</i>")+"</div></section>"+
+ "<section class='card'><h3>Python code</h3><pre><code>"+hl(p.code)+"</code></pre><div class='tools'><button class='btn' id='cp'>Copy code</button><button class='btn' id='dl'>Download "+p.file+"</button></div></section>"+
+ "<section class='card'><h3>Explanation in simple words</h3><ol class='ex'>"+p.ex.map(e=>"<li><b>"+e[0]+"</b>: "+e[1]+"</li>").join("")+"</ol></section>"+
+ "<section class='card'><h3>Run it</h3>"+f+ch+"<div class='tools'><button class='btn pri' id='run'>Run program</button></div><div id='term' role='status' aria-live='polite'><span class='dim'>Output appears here.</span></div></section>";
+ const first=p.fields[0];
+ document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{$("#f_"+first.id).value=p.presets[b.dataset.i]});
+ $("#cp").onclick=async e=>{try{await navigator.clipboard.writeText(p.code);e.target.textContent="Copied"}catch(x){e.target.textContent="Select the code and copy manually"}setTimeout(()=>e.target.textContent="Copy code",1800)};
+ $("#dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([p.code+"\n"],{type:"text/plain"}));a.download=p.file;a.click()};
+ $("#run").onclick=()=>{const v={};p.fields.forEach(x=>v[x.id]=$("#f_"+x.id).value);let o;try{o=p.run(v)}catch(e){o=[{t:"Error: "+e.message,c:"bad"}]}const T=$("#term");T.innerHTML="";const fast=matchMedia("(prefers-reduced-motion:reduce)").matches;o.forEach((l,i)=>setTimeout(()=>{const s=document.createElement("div");s.className=l.c||"";s.textContent=l.t;T.appendChild(s)},fast?0:i*120))};
+}
+addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();
+</script>
+</body>
+</html>
