@@ -46,7 +46,13 @@ The `.vscode/launch.json` configuration also provides **Run current Python file 
 
 **Note:** The VS Code Python extension displays interactive program output in the Terminal panel, not the Output panel. The Output panel is intended for extension and log messages. See the [VS Code Python run guide](https://code.visualstudio.com/docs/python/run).
 
+## How to Run
+Open one experiment file in VS Code or GitHub Codespaces.
 
-## Interactive Lab Manual
+Run one program at a time in the terminal:
 
-Open [`index.html`](index.html) in the Codespace browser preview to view the seven-program interactive lab manual. Each experiment includes its code, flow, explanation, sample input, and a browser-based Run demonstration. The downloadable `.py` files are the actual Python scripts; run them individually in the Codespace terminal for real Python execution.
+```bash
+python3 lab1_password_strength.py
+```
+
+Change the filename to run another experiment. For Experiment 2, keep `server.log` in the same folder as the Python file.
